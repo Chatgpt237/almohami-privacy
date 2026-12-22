@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية وحذف الحساب — تطبيق المحامي المغربي</title>
+  <style>
+    :root {
+      --bg: #F7F3EA;
+      --surface: #FFFDF8;
+      --primary: #144D33;
+      --accent: #B68D40;
+      --text: #1C2420;
+      --muted: #5E645F;
+      --border: #DCD4C4;
+      --danger: #9B2226;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+    }
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      color: var(--primary);
+      font-size: 1.7rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-top: 28px;
+      border-right: 4px solid var(--accent);
+      padding-right: 10px;
+    }
+    ul {
+      padding-right: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .box {
+      background: #F2F5F3;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+    .danger-box {
+      background: #FDF2F2;
+      border: 1px solid #E6B8B8;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .danger-box h2 {
+      color: var(--danger);
+      border-right-color: var(--danger);
+      margin-top: 0;
+    }
+    a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>سياسة الخصوصية وحذف الحساب</h1>
+      <div class="meta">
+        <strong>التطبيق:</strong> تطبيق المحامي المغربي (Almohami-Ma) — الإصدار 1.5.3<br />
+        <strong>المطوّر:</strong> نبيل المغربي (Nabil El Maghribi)<br />
+        <strong>آخر تحديث:</strong> 22 ديسمبر 2026
+      </div>
+    </header>
+
+    <div class="box">
+      <strong>تنويه مهم (إخلاء مسؤولية):</strong> تطبيق «المحامي المغربي» هو أداة تقنية مستقلة لمساعدة المحامين في تنظيم مكاتبهم وإدارة ملفاتهم القانونية، ولا يمثل وزارة العدل المغربية أو بوابة <code>mahakim.ma</code> أو أي جهة حكومية رسمية.
+    </div>
+
+    <h2>1. الامتثال للقانون المغربي 09-08 (CNDP)</h2>
+    <p>
+      يلتزم تطبيق «المحامي المغربي» بمقتضيات القانون رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي. جميع بيانات القضايا والموكلين محمية بمبدأ السر المهني ولا يتم بيعها أو مشاركتها مع أي طرف ثالث لأغراض إعلانية.
+    </p>
+
+    <h2>2. المعطيات التي نجمعها والغرض منها</h2>
+    <ul>
+      <li><strong>بيانات الحساب:</strong> البريد الإلكتروني ومعرّف المستخدم عبر <strong>Firebase Authentication</strong> لتسجيل الدخول وحماية حساب المكتب.</li>
+      <li><strong>بيانات المكتب والملفات:</strong> القضايا، الجلسات، الآجال، والمذكرات التي يدخلها المحامي، وتُخزَّن محلياً على الجهاز وسحابياً بشكل معزول في <strong>Cloud Firestore</strong>.</li>
+      <li><strong>الاشتراكات والمدفوعات:</strong> تُعالَج الاشتراكات الرقمية حصرياً عبر <strong>Google Play Billing</strong>؛ ولا يطّلع التطبيق على بيانات بطاقتك البنكية ولا يخزّنها.</li>
+      <li><strong>استقرار التطبيق:</strong> تقارير الأعطال التقنية عبر Firebase لتحسين الأداء وإصلاح الأخطاء دون تضمين محتوى المذكرات السرية.</li>
+    </ul>
+
+    <h2>3. الذكاء الاصطناعي ودرع إخفاء الهوية المحلي</h2>
+    <p>
+      عند استخدام ميزات التحليل القانوني بالذكاء الاصطناعي (Gemini AI)، يوفّر التطبيق محركاً محلياً لإخفاء المعطيات الشخصية (<strong>CNDP Local PII Redactor</strong>) يقوم بتعمية أرقام البطاقة الوطنية (CIN)، الحسابات البنكية (RIB)، أرقام الهواتف، وأسماء الأطراف داخل جهازك قبل إرسال النص للمعالجة، ثم يعيدها محلياً عند عرض النتيجة.
+    </p>
+
+    <h2>4. خزنة النسخ الاحتياطي السيادي (Google Drive)</h2>
+    <p>
+      تُشفَّر النسخ الاحتياطية (<code>.almohami.vault</code>) محلياً بتشفير <strong>AES-256-GCM</strong> ومفتاح مشتق من كلمة سر المحامي الخاصة (Zero-Knowledge). عند تفعيل المزامنة السحابية، يُستخدم النطاق الضيق <code>drive.appdata</code> لحفظ الملف المشفّر فقط داخل مجلد التطبيق المخفي في حساب المحامي على Google Drive دون الوصول لأي ملفات شخصية أخرى.
+    </p>
+
+    <h2>5. الأذونات المستخدمة</h2>
+    <ul>
+      <li><strong>الكاميرا:</strong> لمسح رموز QR/Barcode الخاصة بالملفات الورقية أو تصوير الوثائق القضائية عند طلب المستخدم فقط.</li>
+      <li><strong>الميكروفون:</strong> لتسجيل الملاحظات الصوتية وتحويلها إلى محاضر جلسات (Voice-to-Dossier).</li>
+      <li><strong>اختيار الصور:</strong> يعتمد التطبيق على منتقي الصور الرسمي للنظام (Android Photo Picker) دون طلب صلاحية الوصول الشامل لمعرض الصور.</li>
+    </ul>
+
+    <section id="delete-account" class="danger-box">
+      <h2>6. حذف الحساب والبيانات نهائياً (Account &amp; Data Deletion)</h2>
+      <p>يمكنك حذف حسابك وجميع البيانات المرتبطة به نهائياً في أي وقت بإحدى الطريقتين:</p>
+      <ul>
+        <li><strong>من داخل التطبيق مباشرة:</strong> افتح <strong>الإعدادات ← الحساب والخصوصية ← حذف الحساب نهائياً</strong> ثم أكّد العملية. يتم مسح حسابك وجميع ملفاتك ومذكراتك من Cloud Firestore والتخزين المحلي (SQLite/DataStore) ومفاتيح المزامنة فوراً.</li>
+        <li><strong>عبر البريد الإلكتروني:</strong> إذا لم تتمكن من الدخول للتطبيق، أرسل طلباً من بريدك المسجّل إلى <a href="mailto:zininabil5@gmail.com">zininabil5@gmail.com</a> بعنوان «طلب حذف حساب المحامي المغربي»، وسيتم حذف جميع بياناتك نهائياً خلال مدة أقصاها 7 أيام عمل.</li>
+      </ul>
+    </section>
+
+    <h2>7. حقوقك والتواصل معنا</h2>
+    <p>
+      يحق لك الولوج إلى معطياتك الشخصية وتصحيحها أو حذفها وفق القانون 09-08. لأي استفسار يتعلق بالخصوصية أو الأمان، يُرجى التواصل معنا عبر البريد الإلكتروني:
+      <a href="mailto:zininabil5@gmail.com">zininabil5@gmail.com</a>
+    </p>
+
+    <footer>
+      تمت البرمجة والتطوير بواسطة نبيل المغربي 2027 — جميع الحقوق محفوظة.
+    </footer>
+  </main>
+</body>
+</html>
