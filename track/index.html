@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحامي المغربي — الرابط المؤقت لمتابعة الملف</title>
+  <style>
+    :root {
+      --bg: #FAF6F5;
+      --surface: #FFFFFF;
+      --border: #E8DCDC;
+      --text: #2A1B1E;
+      --muted: #6B565A;
+      --accent: #B55367;
+      --danger: #B91C1C;
+      --ok: #15803D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(42, 27, 30, 0.06);
+      align-self: flex-start;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #FCECEF;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .badge.danger { background: #FEE2E2; color: var(--danger); }
+    .badge.ok { background: #DCFCE7; color: var(--ok); }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 6px 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 12px;
+    }
+    .row strong { color: var(--text); }
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="app">
+    <span class="badge">متابعة آمنة ومؤقتة • CNDP 09-08</span>
+    <h1>جاري التحقق من الرابط المؤقت...</h1>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.getElementById("app");
+      const params = new URLSearchParams(window.location.search);
+      const token = (params.get("t") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+      const rawP = params.get("p") || "";
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderBurned(msg) {
+        root.innerHTML =
+          '<span class="badge danger">رابط منتهي أو مُتلف تلقائياً</span>' +
+          '<h1>تعذر عرض بيانات الملف</h1>' +
+          '<p>' + escapeHtml(msg) + '</p>' +
+          '<p>حمايةً للسر المهني وللقانون 09-08، يُرجى التواصل مع مكتب المحامي لإصدار رابط مؤقت جديد.</p>' +
+          '<div class="footer">المحامي المغربي • تمت البرمجة والتطوير بواسطة نبيل المغربي 2027</div>';
+      }
+
+      if (!token || !rawP) {
+        renderBurned("الرابط ناقص أو غير صالح.");
+        return;
+      }
+
+      let payload;
+      try {
+        const b64 = rawP.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      } catch (e) {
+        renderBurned("تعذر فك تشفير بطاقة المتابعة.");
+        return;
+      }
+
+      const maxViews = Math.min(3, Math.max(1, Number(payload.v || 1)));
+      const expiresAt = Number(payload.e || 0);
+      if (expiresAt > 0 && Date.now() >= expiresAt) {
+        renderBurned("انتهت الصلاحية الزمنية لهذا الرابط المؤقت.");
+        return;
+      }
+
+      const storageKey = "almohami_ephemeral_views_" + token;
+      const usedBefore = Number(localStorage.getItem(storageKey) || "0");
+      if (usedBefore >= maxViews) {
+        renderBurned("تم استنفاد عدد المشاهدات المسموح به (" + maxViews + ") وتم إتلاف الرابط تلقائياً.");
+        return;
+      }
+
+      const usedNow = usedBefore + 1;
+      localStorage.setItem(storageKey, String(usedNow));
+      const remaining = Math.max(0, maxViews - usedNow);
+
+      root.innerHTML =
+        '<span class="badge ' + (remaining === 0 ? "danger" : "ok") + '">' +
+        'المشاهدة ' + usedNow + ' من ' + maxViews +
+        (remaining === 0 ? " — هذه المشاهدة الأخيرة وسيُمسح الرابط بعدها" : " — متبقي " + remaining + " مشاهدة") +
+        '</span>' +
+        '<h1>بطاقة تتبع الملف القضائي</h1>' +
+        '<p>' + escapeHtml(payload.o || "مكتب المحاماة") + '</p>' +
+        '<div class="row"><span>رقم الملف</span><strong>' + escapeHtml(payload.n || "-") + '</strong></div>' +
+        '<div class="row"><span>المرحلة الحالية</span><strong>' + escapeHtml(payload.s || "-") + '</strong></div>' +
+        '<div class="row"><span>الجلسة القادمة</span><strong>' + escapeHtml(payload.h || "يُحدد لاحقاً") + '</strong></div>' +
+        '<div class="row"><span>ملخص التحديث</span><strong>' + escapeHtml(payload.m || "الملف قيد المتابعة") + '</strong></div>' +
+        '<div class="footer">بيانات مُنقّاة وفق القانون 09-08 (CNDP) بدون رقم CIN أو RIB<br/>المحامي المغربي • تمت البرمجة والتطوير بواسطة نبيل المغربي 2027</div>';
+    })();
+  </script>
+</body>
+</html>
